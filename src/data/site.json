@@ -21,19 +21,11 @@
     "city": "Cape Town",
     "country": "ZA"
   },
-  "hours_text": "Monday–Saturday, 12:00–21:00. Closed Sunday",
-  "hours": {
-    "days": [
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday",
-      "Saturday"
-    ],
-    "opens": "12:00",
-    "closes": "21:00"
-  },
+  "hours_text": "Mon–Fri 07:00–21:00, Sat 12:00–21:00",
+  "hours": [
+    {"days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "07:00", "closes": "21:00"},
+    {"days": ["Saturday"], "opens": "12:00", "closes": "21:00"}
+  ],
   "cuisine": [
     "Pizza",
     "Italian"
@@ -41,8 +33,10 @@
   "announcement": [
     "Made fresh. Taken seriously by no one.",
     "Wood-fired in Salt River",
-    "Mon–Sat 12:00–21:00"
+    "Mon–Fri 07:00–21:00, Sat 12:00–21:00"
   ],
+  "notice": "Attenzione: Closed from 20 Dec – 10 Jan 2027 for Staff Holidays, Renovations and General R&R.",
+  "closure_popup": {"from": "2026-12-19", "to": "2027-01-10", "reopening": "GRAND REOPENING ON 11 January 2027!"},
   "ticker": "ITALIAN SOUL ★ STREET-CORNER ATTITUDE ★ PIZZA, DONE PROPERLY ★ ",
   "nav": [
     {
@@ -80,6 +74,15 @@
     "rally": "Pizza with smoked chicken, mushrooms and avocado"
   },
   "side_cards": [
+    {
+      "group": "breakfast",
+      "price_each": true,
+      "section": "drinks",
+      "name": "Breakfast",
+      "tone": "red",
+      "mark": "icons/coffee-cup-sm.webp",
+      "kicker": "Start the day properly. 7am-2pm"
+    },
     {
       "group": "caffe",
       "section": "drinks",

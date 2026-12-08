@@ -119,6 +119,76 @@
       "title": "Drinks",
       "groups": [
         {
+          "id": "breakfast",
+          "title": "Breakfast",
+          "items": [
+            {
+              "id": "buongiorno",
+              "image": null,
+              "name": "Buongiorno Bagel",
+              "price": 35,
+              "description": "Scrambled eggs, cream cheese & fried Halaal salami",
+              "available": true
+            },
+            {
+              "id": "capetonian",
+              "image": null,
+              "name": "Capetonian Bagel",
+              "price": 35,
+              "description": "Halaal salami, caramelised onions, rocket & Rat Sauce",
+              "available": true
+            },
+            {
+              "id": "bad-decisions",
+              "image": null,
+              "name": "Bad Decisions Bagel",
+              "price": 35,
+              "description": "BBQ-glazed Halaal smoked chicken & avocado",
+              "available": true
+            },
+            {
+              "id": "cheesy-peasy",
+              "image": null,
+              "name": "Cheesy Peasy Bagel",
+              "price": 35,
+              "description": "Cream cheese, melted mozzarella & our famous Rat Sauce. Eat your heart out!",
+              "available": true
+            },
+            {
+              "id": "cheese-and-tomato",
+              "image": null,
+              "name": "Cheese & Tomato Toastie",
+              "price": 25,
+              "description": "Mozzarella, fresh tomato & salt + pepper",
+              "available": true
+            },
+            {
+              "id": "chicken-mayo",
+              "image": null,
+              "name": "Chicken Mayo Toastie",
+              "price": 30,
+              "description": "Halaal smoked chicken & creamy mayo",
+              "available": true
+            },
+            {
+              "id": "avo-toastie",
+              "image": null,
+              "name": "Avo Toastie",
+              "price": 35,
+              "description": "Avocado, Danish feta & a balsamic glaze",
+              "available": true
+            },
+            {
+              "id": "brekkie",
+              "image": null,
+              "name": "Brekkie Toastie",
+              "price": 40,
+              "description": "Scrambled eggs, Halaal salami, caramelised onions & our signature hot honey",
+              "available": true
+            }
+          ]
+        },
+        {
           "id": "caffe",
           "title": "Caffè",
           "items": [

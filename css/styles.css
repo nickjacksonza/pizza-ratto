@@ -15,7 +15,7 @@ h1,h2,h3{font-family:var(--font-headline);font-weight:700;letter-spacing:var(--t
 /* Sticky chrome */
 .pr-top{position:sticky;top:0;z-index:20}
 .pr-announce{overflow:hidden;color:var(--paper-cream);background:var(--ratto-brown);white-space:nowrap;text-transform:uppercase;letter-spacing:.16em;font-size:.68rem;font-weight:600;text-align:center;padding:.62rem 1rem}
-.pr-announce i{display:inline-block;width:6px;height:6px;margin:0 1rem;border-radius:50%;background:var(--hot-orange);vertical-align:middle}
+.pr-notice{white-space:normal;line-height:1.5}.pr-announce i{display:inline-block;width:6px;height:6px;margin:0 1rem;border-radius:50%;background:var(--hot-orange);vertical-align:middle}
 .pr-header{position:relative;min-height:72px;padding:0 clamp(1rem,4vw,4rem);display:flex;align-items:center;justify-content:space-between;gap:1.5rem;background:var(--paper-cream);border-bottom:1.5px solid var(--ratto-brown)}
 .pr-header>a:first-child{display:grid;place-items:center}
 .pr-header img{display:block;width:60px;height:auto}
@@ -134,11 +134,13 @@ h1,h2,h3{font-family:var(--font-headline);font-weight:700;letter-spacing:var(--t
 .pr-brown .pr-secnum{color:var(--hot-orange)}
 .pr-sides h2{font-size:clamp(2.8rem,6.4vw,6.6rem);color:var(--ratto-pink);margin-bottom:2.8rem}
 .pr-side-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;align-items:start}
+@media (min-width:1930px){.pr-sides>.pr-side-grid{max-width:none;grid-template-columns:repeat(4,calc((var(--grid-max) - 2.4rem)/3))}}
 .pr-cat{height:100%;padding:clamp(1.6rem,3vw,2.6rem);color:var(--ratto-brown);border-radius:var(--radius-card);box-shadow:6px 6px 0 var(--hot-orange)}
 .pr-cat-cream{background:var(--paper-cream)}
 /* Orange card: red text fails contrast on hot orange, so headings and prices go brown (the "sunset" pairing). */
 .pr-cat-orange{background:var(--hot-orange);box-shadow:6px 6px 0 var(--ratto-pink)}.pr-cat.pr-cat-orange h3,.pr-cat-orange .pr-cat-group>span{color:var(--ratto-brown)}
 .pr-cat-pink{background:var(--ratto-pink);box-shadow:6px 6px 0 var(--paper-cream)}
+.pr-cat-red{background:var(--ratto-red);box-shadow:6px 6px 0 var(--ratto-pink)}.pr-cat.pr-cat-red h3{color:var(--ink-black)}.pr-cat-red .pr-cat-group>span{color:#fff}.pr-cat-red li,.pr-cat-red li small,.pr-cat-red header p{color:#fff}.pr-cat-red li{border-bottom-color:rgba(255,255,255,.4)}
 .pr-cat header{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;padding-bottom:1rem;border-bottom:1.5px solid var(--ratto-brown)}
 .pr-cat h3{color:var(--ratto-red);font-size:clamp(2.2rem,3.4vw,3.2rem)}
 .pr-cat header p{margin:.55rem 0 0;font-size:.9rem;line-height:1.35}
@@ -329,3 +331,9 @@ html,body{overflow-x:clip}
 .pr-story .pr-rules{background:var(--hot-orange);color:var(--ratto-brown);box-shadow:6px 6px 0 var(--paper-cream)}
 .pr-story .pr-rules b{color:var(--ratto-brown)}
 @media (max-width:1000px){.pr-story{background:linear-gradient(rgba(var(--wash),.82),rgba(var(--wash),.82)),var(--ratto-brown) url(../images/photos/venue-800w.webp) center/cover}}
+.pr-popup{width:min(30rem,calc(100vw - 2rem));padding:clamp(1.6rem,4vw,2.4rem);color:var(--paper-cream);background:var(--ratto-brown);border:3px solid var(--paper-cream);border-radius:var(--radius-card);box-shadow:6px 6px 0 var(--hot-orange);text-align:center}
+.pr-popup::backdrop{background:rgba(66,18,18,.7)}
+.pr-popup h2{margin:0 0 .8rem;font-size:clamp(2.2rem,6vw,3rem);color:var(--hot-orange)}
+.pr-popup p{margin:0 0 1.2rem;font-size:1.1rem;line-height:1.5}
+
+.pr-popup .pr-popup-reopen{margin-bottom:1.6rem;font-family:var(--font-display);font-size:1.5rem;line-height:1.15;color:var(--ratto-pink)}
