@@ -226,19 +226,19 @@ def side_cards(rel):
                 label = f"{sym}{prices[0]}/{prices[-1]}"
             else:
                 label = f"{sym}{it['price']}"
-            groups.setdefault(label, []).append(it)
+            groups.setdefault(f"{label}|{it['id']}" if card.get("price_each") else label, []).append(it)
 
         def price_key(label):
             return int(re.match(r"\D*(\d+)", label).group(1))
 
         body = []
-        for label in sorted(groups, key=price_key):
+        for label in (groups if card.get("price_each") else sorted(groups, key=price_key)):
             lis = []
             for it in groups[label]:
                 size = f' ({esc(it["size"])})' if it.get("size") else ""
                 aside = "".join(f"<small>{esc(b)}</small>" for b in item_aside(it, sym))
                 lis.append(f"<li><b>{esc(it['name'])}{size}</b>{aside}</li>")
-            body.append(f'<div class="pr-cat-group"><span>{esc(label)}</span><ul>{"".join(lis)}</ul></div>')
+            body.append(f'<div class="pr-cat-group"><span>{esc(label.split("|")[0])}</span><ul>{"".join(lis)}</ul></div>')
         mark = img(f"images/{card['mark']}" if "." in card["mark"] else f"images/brand/{card['mark']}.svg", "", rel, lazy=True, size=None if "." in card["mark"] else (44, 52)) if card["mark"] else ""
         mark = mark.replace('alt=""', 'alt="" aria-hidden="true"') if mark else ""
         out.append(
@@ -404,7 +404,7 @@ def graph(page):
         "acceptsReservations": False,
         "address": {"@type": "PostalAddress", "streetAddress": a["street"], "addressLocality": a["locality"], "addressRegion": a["region"], "addressCountry": a["country"]},
         "hasMap": "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote_plus(f"{a['street']}, {a['locality']}, {a['city']}"),
-        "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": site["hours"]["days"], "opens": site["hours"]["opens"], "closes": site["hours"]["closes"]}],
+        "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": h["days"], "opens": h["opens"], "closes": h["closes"]} for h in site["hours"]],
         "sameAs": [site["instagram"]],
         "hasMenu": {"@id": f"{DOMAIN}/#menu"},
         "menu": f"{DOMAIN}/#menu",
@@ -523,6 +523,16 @@ def site_verification():
     return f'<meta name="google-site-verification" content="{esc(code)}">' if code else ""
 
 
+def closure_popup():
+    c = site.get("closure_popup")
+    if not c:
+        return ""
+    head, _, rest = site["notice"].partition(": ")
+    return (f'<dialog class="pr-popup" id="closure-popup" data-from="{c["from"]}" data-to="{c["to"]}" aria-labelledby="closure-title">'
+            f'<h2 id="closure-title">{esc(head)}</h2><p>{esc(rest)}</p><p class="pr-popup-reopen">{esc(c["reopening"])}</p>'
+            '<button type="button" class="pr-btn" id="closure-close">Got it</button></dialog>')
+
+
 def consent_banner():
     if not site.get("ga4_id"):
         return ""
@@ -575,12 +585,12 @@ def render(name, meta, body, partials, modified):
         "css": CSS_INLINE[0].replace("../", rel), "js_v": VERSIONS["js"],
         "hero_srcset": hero_srcset, "hero_sizes": HERO_SIZES,
         "hero_preload": f'<link rel="preload" as="image" href="{rel}images/hero/hero-paper-texture.webp" type="image/webp" fetchpriority="high">\n<link rel="preload" as="image" href="{rel}images/hero/pizza-ratto-wall.webp" imagesrcset="{hero_srcset}" imagesizes="{HERO_SIZES}" type="image/webp" fetchpriority="high">' if on_home else "",
-        "analytics": analytics(), "site_verification": site_verification(), "consent_banner": consent_banner(), "cookie_button": cookie_button(),
+        "analytics": analytics(), "site_verification": site_verification(), "consent_banner": consent_banner(), "closure_popup": closure_popup(), "cookie_button": cookie_button(),
         "jsonld": json.dumps(graph(page), ensure_ascii=False, indent=2).replace("</", "<\\/"),
         "nav": nav_html({"deli": "deli", "merchandise": "merch"}.get(name), on_home),
         "logo_href": "#top" if on_home else "./",
         "home": "" if on_home else "./",
-        "announce": '<i aria-hidden="true"></i>'.join(esc(t) for t in site["announcement"]),
+        "notice": esc(site["notice"]), "announce": '<i aria-hidden="true"></i>'.join(esc(t) for t in site["announcement"]),
         "whatsapp": esc(site["whatsapp"]), "uber": esc(site["uber_eats"]), "phone": esc(site["phone_display"]),
         "phone_intl": esc(site["phone_intl"]), "instagram": esc(site["instagram"]), "handle": esc(site["instagram_handle"]),
         "address": esc(f"{site['address']['street']}, {site['address']['locality']}, {site['address']['city']}"),

@@ -154,5 +154,16 @@ var closeOnWide=function(){if(mq.matches)set(false,false);};
 if(mq.addEventListener)mq.addEventListener("change",closeOnWide);else mq.addListener(closeOnWide);
 window.addEventListener("pageshow",function(){set(false,false);});
 }
-consent();chrome();burger();activeNav();reel();handwriting();
+function closure(){
+var d=$("#closure-popup");
+if(!d||typeof d.showModal!=="function")return;
+var today=new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Johannesburg"}).format(new Date());
+if(today<d.dataset.from||today>d.dataset.to)return;
+try{if(sessionStorage.getItem("closure_seen"))return;sessionStorage.setItem("closure_seen","1");}catch(e){}
+var close=function(){d.close();};
+$("#closure-close").addEventListener("click",close);
+d.addEventListener("click",function(e){if(e.target===d)close();});
+d.showModal();
+}
+consent();closure();chrome();burger();activeNav();reel();handwriting();
 })();
