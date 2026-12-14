@@ -23,8 +23,24 @@
   },
   "hours_text": "Mon–Fri 07:00–21:00, Sat 12:00–21:00",
   "hours": [
-    {"days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "07:00", "closes": "21:00"},
-    {"days": ["Saturday"], "opens": "12:00", "closes": "21:00"}
+    {
+      "days": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "opens": "07:00",
+      "closes": "21:00"
+    },
+    {
+      "days": [
+        "Saturday"
+      ],
+      "opens": "12:00",
+      "closes": "21:00"
+    }
   ],
   "cuisine": [
     "Pizza",
@@ -36,7 +52,11 @@
     "Mon–Fri 07:00–21:00, Sat 12:00–21:00"
   ],
   "notice": "Attenzione: Closed from 20 Dec – 10 Jan 2027 for Staff Holidays, Renovations and General R&R.",
-  "closure_popup": {"from": "2026-12-19", "to": "2027-01-10", "reopening": "GRAND REOPENING ON 11 January 2027!"},
+  "closure_popup": {
+    "from": "2026-12-19",
+    "to": "2027-01-10",
+    "reopening": "GRAND REOPENING ON 11 January 2027!"
+  },
   "ticker": "ITALIAN SOUL ★ STREET-CORNER ATTITUDE ★ PIZZA, DONE PROPERLY ★ ",
   "nav": [
     {
@@ -206,11 +226,11 @@
   ],
   "meet_night": {
     "label": "Next WBGC meet night",
-    "heading": "Thursday 19 November",
+    "heading": "Pizza&Pips Grand Finale",
     "rows": [
       [
         "When",
-        "Thursday 19 November 2026"
+        "Thursday 17 December 2026"
       ],
       [
         "Time",
@@ -218,15 +238,15 @@
       ],
       [
         "Where",
-        "Pizza Ratto, Salt River"
+        "Pizza Ratto, Salt River, Caper Town"
       ],
       [
-        "Entry",
-        "R150 for the prize pot."
+        "Winnings",
+        "R3000"
       ],
       [
         "Bring",
-        "Yourself and your lucky board and dice."
+        "Yourself and your lucky board"
       ],
       [
         "Calendar",
